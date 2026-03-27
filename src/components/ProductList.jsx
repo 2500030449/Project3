@@ -2,10 +2,16 @@ import { memo } from "react";
 import ProductCard from "./ProductCard";
 import Loader from "./Loader";
 
-const ProductList = ({ products, loading }) => {
+const ProductList = ({ products, loading, addToCart }) => {   // ✅ ADD addToCart
+
   if (loading) return <Loader />;
+
   if (!products.length)
-    return <p style={{ textAlign: "center", marginTop: "50px" }}>No Results Found</p>;
+    return (
+      <p style={{ textAlign: "center", marginTop: "50px" }}>
+        No Results Found
+      </p>
+    );
 
   return (
     <div
@@ -18,7 +24,11 @@ const ProductList = ({ products, loading }) => {
       }}
     >
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard 
+          key={product.id} 
+          product={product} 
+          addToCart={addToCart}   // ✅ PASS FUNCTION HERE
+        />
       ))}
     </div>
   );

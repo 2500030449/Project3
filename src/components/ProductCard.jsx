@@ -1,4 +1,4 @@
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, addToCart }) => {
   return (
     <div
       style={{
@@ -23,7 +23,6 @@ const ProductCard = ({ product }) => {
         e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)";
       }}
     >
-      {/* ✅ REAL IMAGE */}
       <img
         src={product.image}
         alt={product.name}
@@ -44,14 +43,7 @@ const ProductCard = ({ product }) => {
         {product.category}
       </p>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          margin: "5px 0",
-        }}
-      >
+      <div style={{ margin: "5px 0" }}>
         <span
           style={{
             backgroundColor: "#28a745",
@@ -71,6 +63,7 @@ const ProductCard = ({ product }) => {
         {"☆".repeat(5 - Math.floor(product.rating))}
       </p>
 
+      {/* 🔥 FIXED BUTTON */}
       <button
         style={{
           marginTop: "10px",
@@ -82,6 +75,7 @@ const ProductCard = ({ product }) => {
           fontWeight: "bold",
           cursor: "pointer",
         }}
+        onClick={() => addToCart(product)}   // ✅ THIS LINE FIXES EVERYTHING
       >
         Add to Cart
       </button>

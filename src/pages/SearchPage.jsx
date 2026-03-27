@@ -7,7 +7,8 @@ import RatingFilter from "../components/RatingFilter";
 import ProductList from "../components/ProductList";
 import { useProducts } from "../hooks/useProducts";
 
-const SearchPage = () => {
+const SearchPage = ({ addToCart }) => {   // ✅ FIX HERE
+
   const [filters, setFilters] = useState({
     search: "",
     category: "",
@@ -46,7 +47,6 @@ const SearchPage = () => {
           boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
         }}
       >
-        {/* Each filter wrapped in same-width container */}
         <div style={{ flex: "1 1 200px", minWidth: "200px" }}>
           <SearchBar filters={filters} setFilters={setFilters} />
         </div>
@@ -61,10 +61,13 @@ const SearchPage = () => {
         </div>
       </div>
 
-      {/* Product List */}
-      <ProductList products={products} loading={loading} />
+      {/* ✅ FIX HERE */}
+      <ProductList 
+        products={products} 
+        loading={loading} 
+        addToCart={addToCart} 
+      />
 
-      {/* Global button/input styling */}
       <style>
         {`
           @keyframes gradientBG {
@@ -73,7 +76,6 @@ const SearchPage = () => {
             100% {background-position: 0% 50%;}
           }
 
-          /* Uniform button styles inside filters */
           button, input, select {
             width: 100%;
             padding: 10px 15px;

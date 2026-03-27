@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import Header from "../components/Header";
 
 const SignupPage = () => {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -14,7 +17,12 @@ const SignupPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Signup successful!\nName: ${formData.name}`);
+
+    if (formData.name && formData.email && formData.password) {
+      localStorage.setItem("user", JSON.stringify(formData));
+      alert("Account created successfully!");
+      navigate("/login");
+    }
   };
 
   return (
@@ -44,7 +52,10 @@ const SignupPage = () => {
           marginTop: "30px",
         }}
       >
-        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column" }}>
+        <form
+          onSubmit={handleSubmit}
+          style={{ display: "flex", flexDirection: "column" }}
+        >
           <input
             type="text"
             name="name"
@@ -106,15 +117,36 @@ const SignupPage = () => {
               cursor: "pointer",
               transition: "background-color 0.2s",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#0056b3")}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#007bff")}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.backgroundColor = "#0056b3")
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.backgroundColor = "#007bff")
+            }
           >
             Create Account
           </button>
         </form>
 
-        <p style={{ marginTop: "15px", textAlign: "center", color: "#555", fontSize: "0.9rem" }}>
-          Already have an account? <span style={{ color: "#007bff", cursor: "pointer" }}>Login</span>
+        <p
+          style={{
+            marginTop: "15px",
+            textAlign: "center",
+            color: "#555",
+            fontSize: "0.9rem",
+          }}
+        >
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            style={{
+              color: "#007bff",
+              textDecoration: "none",
+              fontWeight: "500",
+            }}
+          >
+            Login
+          </Link>
         </p>
       </div>
     </div>
